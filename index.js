@@ -1,0 +1,71 @@
+const { Client, GatewayIntentBits, Events } = require('discord.js');
+const config = require('./config');
+const logger = require('./utils/logger');
+
+// Create Discord client with necessary intents
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildMessageReactions
+    ]
+});
+
+// Import event handlers
+const guildMemberUpdateHandler = require('./events/guildMemberUpdate');
+
+// Bot ready event
+client.once(Events.ClientReady, () => {
+    logger.info(`✅ Bot is ready! Logged in as ${client.user.tag}`);
+    logger.info(`📊 Monitoring ${client.guilds.cache.size} server(s)`);
+});
+
+// Register event handlers
+client.on(Events.GuildMemberUpdate, (oldMember, newMember) => {
+    guildMemberUpdateHandler(oldMember, newMember);
+});
+
+// Error handling
+client.on(Events.Error, (error) => {
+    logger.error('Discord client error:', error);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+    logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+    logger.error('Uncaught Exception:', error);
+    process.exit(1);
+});
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+    logger.info('Received SIGINT, shutting down gracefully...');
+    client.destroy();
+    process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+    logger.info('Received SIGTERM, shutting down gracefully...');
+    client.destroy();
+    process.exit(0);
+});
+
+// Start the bot
+const token = process.env.DISCORD_BOT_TOKEN;
+if (!token) {
+    logger.error('❌ DISCORD_BOT_TOKEN environment variable is required');
+    process.exit(1);
+}
+
+client.login(token)
+    .then(() => {
+        logger.info('🤖 Bot login successful');
+    })
+    .catch((error) => {
+        logger.error('❌ Failed to login:', error);
+        process.exit(1);
+    });
+
+module.exports = client;
