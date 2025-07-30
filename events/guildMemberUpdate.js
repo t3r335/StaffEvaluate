@@ -10,8 +10,11 @@ const logger = require('../utils/logger');
  */
 async function handleGuildMemberUpdate(oldMember, newMember) {
     try {
+        logger.debug(`Guild member update detected for: ${newMember.user.tag} in guild: ${newMember.guild.name} (${newMember.guild.id})`);
+        
         // Skip if not the configured guild
         if (newMember.guild.id !== config.server.guildId) {
+            logger.debug(`Skipping guild ${newMember.guild.name} - not the configured guild`);
             return;
         }
         
@@ -37,6 +40,8 @@ async function handleGuildMemberUpdate(oldMember, newMember) {
         const hadStaffRole = oldMember.roles.cache.has(staffRoleId);
         const hasStaffRole = newMember.roles.cache.has(staffRoleId);
         
+        logger.debug(`Role check for ${newMember.user.tag}: had staff role: ${hadStaffRole}, has staff role: ${hasStaffRole}, staff role ID: ${staffRoleId}`);
+        
         // Staff role was added
         if (!hadStaffRole && hasStaffRole) {
             logger.info(`Staff role added to: ${newMember.user.tag} (${newMember.id})`);
@@ -47,6 +52,11 @@ async function handleGuildMemberUpdate(oldMember, newMember) {
         if (hadStaffRole && !hasStaffRole) {
             logger.info(`Staff role removed from: ${newMember.user.tag} (${newMember.id})`);
             await handleStaffRoleRemoved(newMember);
+        }
+        
+        // No role change detected
+        if (hadStaffRole === hasStaffRole) {
+            logger.debug(`No staff role change detected for: ${newMember.user.tag}`);
         }
         
     } catch (error) {

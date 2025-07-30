@@ -18,6 +18,26 @@ const guildMemberUpdateHandler = require('./events/guildMemberUpdate');
 client.once(Events.ClientReady, () => {
     logger.info(`✅ Bot is ready! Logged in as ${client.user.tag}`);
     logger.info(`📊 Monitoring ${client.guilds.cache.size} server(s)`);
+    
+    // Debug: Check if we can find the configured guild
+    const targetGuild = client.guilds.cache.get(config.server.guildId);
+    if (targetGuild) {
+        logger.info(`🎯 Found target guild: ${targetGuild.name} (${targetGuild.id})`);
+        const targetRole = targetGuild.roles.cache.get(config.server.staffRoleId);
+        if (targetRole) {
+            logger.info(`📝 Found staff role: ${targetRole.name} (${targetRole.id})`);
+        } else {
+            logger.warn(`⚠️ Staff role not found: ${config.server.staffRoleId}`);
+        }
+        const targetChannel = targetGuild.channels.cache.get(config.server.evaluationChannelId);
+        if (targetChannel) {
+            logger.info(`💬 Found evaluation channel: ${targetChannel.name} (${targetChannel.id})`);
+        } else {
+            logger.warn(`⚠️ Evaluation channel not found: ${config.server.evaluationChannelId}`);
+        }
+    } else {
+        logger.error(`❌ Target guild not found: ${config.server.guildId}`);
+    }
 });
 
 // Register event handlers
