@@ -22,9 +22,9 @@ const config = {
         // Message template for staff evaluations
         messageTemplate: (user) => {
             const timestamp = new Date().toLocaleString('ar-EG');
-            const botName = process.env.BOT_INSTANCE_NAME || 'REPLIT-BOT';
+            const processId = process.pid;
             const randomId = Math.random().toString(36).substring(2, 8).toUpperCase();
-            return `📋 **Staff Evaluation**\n\n👤 **Member:** ${user}\n\n**Instructions:** React with ✅ to approve or ❌ to disapprove this staff member.\n\n🤖 **Source:** ${botName}-${randomId} | ${timestamp}`;
+            return `📋 **Staff Evaluation**\n\n👤 **Member:** ${user}\n\n**Instructions:** React with ✅ to approve or ❌ to disapprove this staff member.\n\n🤖 **REPLIT-MAIN-${processId}-${randomId}** | ${timestamp}`;
         },
         
         // Embed color (optional)
