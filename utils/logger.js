@@ -1,5 +1,7 @@
 /**
- * Simple logging utility with different log levels
+ * Professional Logging System for Discord Staff Evaluation Bot
+ * Dev by Lord - Advanced logging utility with different log levels
+ * Provides comprehensive logging capabilities for debugging and monitoring
  */
 class Logger {
     constructor() {

@@ -1,3 +1,11 @@
+/**
+ * Guild Member Update Event Handler
+ * Monitors role changes and manages staff evaluations
+ * 
+ * Dev by Lord - Professional event-driven architecture for role monitoring
+ * Handles staff role assignment/removal with intelligent filtering and validation
+ */
+
 const { PermissionFlagsBits } = require('discord.js');
 const config = require('../config');
 const evaluationManager = require('../utils/evaluationManager');
@@ -5,6 +13,7 @@ const logger = require('../utils/logger');
 
 /**
  * Handles guild member updates to monitor role changes
+ * Dev by Lord - Advanced role change detection and processing system
  * @param {GuildMember} oldMember - Member before the update
  * @param {GuildMember} newMember - Member after the update
  */
@@ -92,6 +101,7 @@ function hasExemptRoles(member) {
 
 /**
  * Handles when a staff role is added to a member
+ * Dev by Lord - Comprehensive evaluation message creation with duplicate prevention
  * @param {GuildMember} member - The member who received the staff role
  */
 async function handleStaffRoleAdded(member) {

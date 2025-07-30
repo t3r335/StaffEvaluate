@@ -1,6 +1,17 @@
+/**
+ * Discord Staff Evaluation Bot - Configuration Module
+ * Professional configuration management system
+ * 
+ * Dev by Lord - Comprehensive bot configuration with validation
+ * Handles all environment variables, validation, and settings management
+ */
+
 const logger = require('./utils/logger');
 
-// Configuration object with environment variable fallbacks
+/**
+ * Main configuration object with environment variable fallbacks
+ * Dev by Lord - Structured configuration for production deployment
+ */
 const config = {
     // Discord Bot Configuration
     bot: {
@@ -26,7 +37,10 @@ const config = {
         embedColor: 0x3498db,
     },
     
-    // Permissions Configuration
+    /**
+     * Permissions Configuration - Advanced user exemption system
+     * Dev by Lord - Intelligent filtering to prevent evaluation of privileged users
+     */
     permissions: {
         // Permissions that exempt users from evaluation (server admins/owners)
         exemptPermissions: [
@@ -46,7 +60,10 @@ const config = {
     }
 };
 
-// Validation function
+/**
+ * Configuration validation function
+ * Dev by Lord - Comprehensive validation system for deployment safety
+ */
 function validateConfig() {
     const requiredFields = [
         { key: 'bot.token', value: config.bot.token, name: 'DISCORD_BOT_TOKEN' },

@@ -1,3 +1,11 @@
+/**
+ * Message Reaction Add Event Handler
+ * Manages evaluation reaction controls and prevents duplicate voting
+ * 
+ * Dev by Lord - Advanced reaction management system for evaluation voting
+ * Ensures users can only select one option (approve or disapprove) at a time
+ */
+
 const { Events } = require('discord.js');
 const logger = require('../utils/logger');
 const evaluationManager = require('../utils/evaluationManager');

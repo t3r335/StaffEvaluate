@@ -1,3 +1,12 @@
+/**
+ * Discord Staff Evaluation Bot
+ * Main Application Entry Point
+ * 
+ * Developed by Lord - Professional Discord Bot Developer
+ * This bot automates staff evaluation processes through intelligent role monitoring
+ * and community-based voting mechanisms using Discord reactions.
+ */
+
 // Load environment variables from .env file if it exists
 try {
     require('dotenv').config();
@@ -9,7 +18,10 @@ const { Client, GatewayIntentBits, Events } = require('discord.js');
 const config = require('./config');
 const logger = require('./utils/logger');
 
-// Create Discord client with necessary intents
+/**
+ * Create Discord client with necessary intents
+ * Dev by Lord - Ensuring proper gateway connections and event handling
+ */
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
@@ -22,7 +34,10 @@ const client = new Client({
 const guildMemberUpdateHandler = require('./events/guildMemberUpdate');
 const messageReactionAddHandler = require('./events/messageReactionAdd');
 
-// Bot ready event
+/**
+ * Bot ready event - Initialize and verify configuration
+ * Dev by Lord - Comprehensive startup validation and logging
+ */
 client.once(Events.ClientReady, () => {
     logger.info(`✅ Bot is ready! Logged in as ${client.user.tag}`);
     logger.info(`📊 Monitoring ${client.guilds.cache.size} server(s)`);
@@ -48,7 +63,10 @@ client.once(Events.ClientReady, () => {
     }
 });
 
-// Register event handlers
+/**
+ * Register event handlers for role monitoring and reaction management
+ * Dev by Lord - Professional event-driven architecture implementation
+ */
 client.on(Events.GuildMemberUpdate, (oldMember, newMember) => {
     guildMemberUpdateHandler(oldMember, newMember);
 });

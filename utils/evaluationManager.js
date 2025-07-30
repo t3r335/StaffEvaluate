@@ -1,7 +1,14 @@
+/**
+ * Evaluation Manager - Professional evaluation tracking system
+ * Dev by Lord - In-memory storage for active staff evaluations
+ * Handles evaluation lifecycle, statistics, and duplicate prevention
+ */
+
 const logger = require('./logger');
 
 /**
  * In-memory storage for active staff evaluations
+ * Dev by Lord - Advanced evaluation management with comprehensive tracking
  * Structure: Map<userId, { messageId, channelId, timestamp }>
  */
 class EvaluationManager {
@@ -159,4 +166,9 @@ if (process.env.LOG_LEVEL === 'debug') {
     }, 60 * 60 * 1000);
 }
 
+/**
+ * Export both singleton instance and class for testing
+ * Dev by Lord - Flexible module exports for production and testing
+ */
 module.exports = evaluationManager;
+module.exports.EvaluationManager = EvaluationManager;
