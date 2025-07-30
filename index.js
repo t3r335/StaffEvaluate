@@ -50,7 +50,6 @@ client.once(Events.ClientReady, () => {
 
 // Register event handlers
 client.on(Events.GuildMemberUpdate, (oldMember, newMember) => {
-    logger.info(`🔄 GuildMemberUpdate event received for: ${newMember.user.tag}`);
     guildMemberUpdateHandler(oldMember, newMember);
 });
 

@@ -6,8 +6,8 @@ This is a Discord bot designed to automatically monitor staff role changes and c
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
-User language: Arabic
+Default configuration ready for deployment.
+Clean setup without any sensitive information.
 
 ## System Architecture
 
