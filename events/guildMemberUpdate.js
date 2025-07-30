@@ -98,9 +98,14 @@ async function handleStaffRoleAdded(member) {
     try {
         // Check if evaluation already exists
         if (evaluationManager.hasActiveEvaluation(member.id)) {
-            logger.info(`Evaluation already exists for: ${member.user.tag}`);
+            logger.warn(`⚠️ Duplicate evaluation attempt blocked for: ${member.user.tag}`);
             return;
         }
+        
+        logger.info(`🔄 Processing new staff evaluation for: ${member.user.tag}`);
+        
+        // Add a small delay to prevent race conditions
+        await new Promise(resolve => setTimeout(resolve, 100));
         
         // Get the evaluation channel
         const channel = await member.guild.channels.fetch(config.server.evaluationChannelId);
@@ -111,6 +116,7 @@ async function handleStaffRoleAdded(member) {
         
         // Create evaluation message
         const messageContent = config.evaluation.messageTemplate(member.user);
+        logger.info(`Sending evaluation message for: ${member.user.tag} to channel: ${channel.name}`);
         const message = await channel.send(messageContent);
         
         // Add reactions
