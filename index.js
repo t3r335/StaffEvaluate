@@ -20,6 +20,7 @@ const client = new Client({
 
 // Import event handlers
 const guildMemberUpdateHandler = require('./events/guildMemberUpdate');
+const messageReactionAddHandler = require('./events/messageReactionAdd');
 
 // Bot ready event
 client.once(Events.ClientReady, () => {
@@ -50,6 +51,10 @@ client.once(Events.ClientReady, () => {
 // Register event handlers
 client.on(Events.GuildMemberUpdate, (oldMember, newMember) => {
     guildMemberUpdateHandler(oldMember, newMember);
+});
+
+client.on(Events.MessageReactionAdd, async (reaction, user) => {
+    await messageReactionAddHandler.execute(reaction, user);
 });
 
 // Error handling
