@@ -107,6 +107,12 @@ async function handleStaffRoleAdded(member) {
         // Add a small delay to prevent race conditions
         await new Promise(resolve => setTimeout(resolve, 100));
         
+        // Double-check after delay
+        if (evaluationManager.hasActiveEvaluation(member.id)) {
+            logger.warn(`⚠️ Race condition detected - evaluation already created for: ${member.user.tag}`);
+            return;
+        }
+        
         // Get the evaluation channel
         const channel = await member.guild.channels.fetch(config.server.evaluationChannelId);
         if (!channel) {

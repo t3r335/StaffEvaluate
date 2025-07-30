@@ -20,7 +20,11 @@ const config = {
         reactions: ['✅', '❌'],
         
         // Message template for staff evaluations
-        messageTemplate: (user) => `📋 **Staff Evaluation**\n\n👤 **Member:** ${user}\n\n**Instructions:** React with ✅ to approve or ❌ to disapprove this staff member.`,
+        messageTemplate: (user) => {
+            const timestamp = new Date().toISOString();
+            const randomId = Math.random().toString(36).substring(2, 8);
+            return `📋 **Staff Evaluation**\n\n👤 **Member:** ${user}\n\n**Instructions:** React with ✅ to approve or ❌ to disapprove this staff member.\n\n*Bot ID: ${randomId} | ${timestamp}*`;
+        },
         
         // Embed color (optional)
         embedColor: 0x3498db,
