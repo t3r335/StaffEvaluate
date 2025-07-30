@@ -1,3 +1,10 @@
+// Load environment variables from .env file if it exists
+try {
+    require('dotenv').config();
+} catch (error) {
+    // dotenv not installed, continue without it
+}
+
 const { Client, GatewayIntentBits, Events } = require('discord.js');
 const config = require('./config');
 const logger = require('./utils/logger');
